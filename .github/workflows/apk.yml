@@ -39,3 +39,4 @@ jobs:
             app/build/outputs/apk/debug/app-debug.apk
             app/build/outputs/bundle/release/app-release.aab
             app/build/reports/lint-results-debug.html
+            
