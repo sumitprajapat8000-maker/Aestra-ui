@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<category title="AESTRA Icons" />
+<item drawable="ic_calc" />
+<item drawable="ic_camera" />
+<item drawable="ic_chrome" />
+<item drawable="ic_clock" />
+<item drawable="ic_ghost" />
+<item drawable="ic_mail" />
+<item drawable="ic_maps" />
+<item drawable="ic_msg" />
+<item drawable="ic_music" />
+<item drawable="ic_phone" />
+<item drawable="ic_photos" />
+<item drawable="ic_play" />
+<item drawable="ic_settings" />
+<item drawable="ic_youtube" />
+</resources>

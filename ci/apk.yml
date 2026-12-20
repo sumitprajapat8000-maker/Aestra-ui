@@ -1,0 +1,41 @@
+name: Build APK and AAB
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KS: ${{ secrets.AESTRA_KEYSTORE_B64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      - name: Debug APK + lint
+        run: gradle assembleDebug lintDebug --no-daemon --stacktrace
+      - name: Release AAB (only when keystore secrets exist)
+        if: env.HAS_KS == 'true'
+        env:
+          KS_B64: ${{ secrets.AESTRA_KEYSTORE_B64 }}
+          AESTRA_KS_PASS: ${{ secrets.AESTRA_KS_PASS }}
+          AESTRA_KEY_ALIAS: ${{ secrets.AESTRA_KEY_ALIAS }}
+          AESTRA_KEY_PASS: ${{ secrets.AESTRA_KEY_PASS }}
+        run: |
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/aestra.jks"
+          export AESTRA_KEYSTORE="$RUNNER_TEMP/aestra.jks"
+          gradle bundleRelease --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aestra-build
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/bundle/release/app-release.aab
+            app/build/reports/lint-results-debug.html
